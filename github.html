@@ -1,0 +1,479 @@
+import React, { useState } from 'react';
+import { Menu, X, ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
+
+export default function SaylaniWebsite() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    project: '',
+    interests: []
+  });
+
+  const services = [
+    {
+      title: 'Design & UX',
+      description: 'Creating user-centric digital experiences that are not only aesthetically pleasing but also intuitive and easy to use.',
+      color: 'from-purple-600 to-pink-600'
+    },
+    {
+      title: 'Web & App Development',
+      description: 'Building robust, scalable web and mobile applications using the latest technologies to deliver high-performance solutions.',
+      color: 'from-purple-600 to-blue-600'
+    },
+    {
+      title: 'AI Solutions',
+      description: 'Implementing cutting-edge artificial intelligence and machine learning solutions to help your business stay ahead.',
+      color: 'from-purple-600 to-violet-600'
+    }
+  ];
+
+  const stats = [
+    { number: '50+', label: 'Projects Completed' },
+    { number: '100+', label: 'Happy Clients' },
+    { number: '20+', label: 'Team Members' },
+    { number: '5+', label: 'Years Experience' }
+  ];
+
+  const interestOptions = ['Development', 'UI/UX Design', 'AI Solutions', 'Branding', 'Digital Strategy', 'More', 'Other'];
+
+  const handleInterestToggle = (interest) => {
+    setFormData(prev => ({
+      ...prev,
+      interests: prev.interests.includes(interest)
+        ? prev.interests.filter(i => i !== interest)
+        : [...prev.interests, interest]
+    }));
+  };
+
+  const scrollToSection = (e, sectionId) => {
+    e.preventDefault();
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setMobileMenuOpen(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-950 via-purple-900 to-purple-950 text-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-purple-950/80 backdrop-blur-md z-50 border-b border-purple-800/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-600 rounded-lg"></div>
+              <span className="text-xl font-bold">SAYLANI</span>
+            </div>
+            
+            <div className="hidden md:flex space-x-8">
+              <a href="#home" onClick={(e) => scrollToSection(e, 'home')} className="hover:text-pink-400 transition">Home</a>
+              <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="hover:text-pink-400 transition">About Us</a>
+              <a href="#portfolio" onClick={(e) => scrollToSection(e, 'portfolio')} className="hover:text-pink-400 transition">Portfolio</a>
+              <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="hover:text-pink-400 transition">Contact Us</a>
+            </div>
+
+            <button 
+              className="md:hidden"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-purple-900/95 backdrop-blur-lg">
+            <div className="px-4 py-4 space-y-3">
+              <a href="#home" onClick={(e) => scrollToSection(e, 'home')} className="block hover:text-pink-400 transition">Home</a>
+              <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="block hover:text-pink-400 transition">About Us</a>
+              <a href="#portfolio" onClick={(e) => scrollToSection(e, 'portfolio')} className="block hover:text-pink-400 transition">Portfolio</a>
+              <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="block hover:text-pink-400 transition">Contact Us</a>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-pink-200 to-purple-200">
+              Power Your Vision with Bold Digital Smart Moves
+            </h1>
+            <p className="text-lg md:text-xl text-purple-200 mb-8 max-w-2xl mx-auto">
+              Partnering with smart, UI/UX-based digital solutions designed to scale, we help you transform creative ideas into thriving success.
+            </p>
+            <button className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-8 py-3 rounded-full font-semibold transition transform hover:scale-105">
+              Get Started
+            </button>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400">
+                  {stat.number}
+                </div>
+                <div className="text-purple-300 mt-2">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-purple-900/30">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
+            Defining Excellence Through Experience,
+          </h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400">
+            Precision, and Innovation
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-12 mb-16">
+            <div className="bg-purple-800/20 rounded-2xl p-8 backdrop-blur-sm border border-purple-700/30 hover:border-pink-500/30 transition">
+              <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-600 rounded-xl mb-6 flex items-center justify-center">
+                <span className="text-3xl">🎯</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4">Experience & Expertise</h3>
+              <p className="text-purple-200">
+                Years of experience have positioned us as leaders in delivering creative, scalable solutions that drive business growth.
+              </p>
+            </div>
+
+            <div className="bg-purple-800/20 rounded-2xl p-8 backdrop-blur-sm border border-purple-700/30 hover:border-pink-500/30 transition">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl mb-6 flex items-center justify-center">
+                <span className="text-3xl">💎</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4">Personalized Approach</h3>
+              <p className="text-purple-200">
+                We understand your goals and craft technology that brings predictable ROI to your vision.
+              </p>
+            </div>
+
+            <div className="bg-purple-800/20 rounded-2xl p-8 backdrop-blur-sm border border-purple-700/30 hover:border-pink-500/30 transition">
+              <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-600 rounded-xl mb-6 flex items-center justify-center">
+                <span className="text-3xl">⚡</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4">Speed & Efficiency</h3>
+              <p className="text-purple-200">
+                We deliver on time and on budget, without compromising on quality.
+              </p>
+            </div>
+
+            <div className="bg-purple-800/20 rounded-2xl p-8 backdrop-blur-sm border border-purple-700/30 hover:border-pink-500/30 transition">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl mb-6 flex items-center justify-center">
+                <span className="text-3xl">📈</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4">Growth</h3>
+              <p className="text-purple-200">
+                We've grown over tenfold, our vision fueled by dedicated values.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
+            End-to-End Digital Services That Turn Ideas
+          </h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400">
+            Into Impact
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <div key={index} className="bg-purple-800/20 rounded-2xl p-8 backdrop-blur-sm border border-purple-700/30 hover:border-pink-500/50 transition group">
+                <div className={`w-12 h-12 bg-gradient-to-br ${service.color} rounded-lg mb-6 group-hover:scale-110 transition`}></div>
+                <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
+                <p className="text-purple-200 mb-6">{service.description}</p>
+                <button className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-6 py-2 rounded-full text-sm font-semibold transition flex items-center space-x-2">
+                  <span>Learn More</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section */}
+      <section id="portfolio" className="py-20 px-4 sm:px-6 lg:px-8 bg-purple-900/30">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
+            Showcasing Innovation, Strategy, and Design
+          </h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400">
+            Through Impactful Digital Creations
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {[
+              { bg: 'from-green-600 to-green-800', title: 'E-Learning Platform' },
+              { bg: 'from-purple-600 to-purple-800', title: 'Tech Startup Website' },
+              { bg: 'from-purple-700 to-purple-900', title: 'Financial Dashboard' },
+              { bg: 'from-green-700 to-green-900', title: 'Analytics Dashboard' }
+            ].map((item, index) => (
+              <div key={index} className="group relative overflow-hidden rounded-2xl aspect-video bg-gradient-to-br border border-purple-700/30 hover:border-pink-500/50 transition">
+                <div className={`absolute inset-0 bg-gradient-to-br ${item.bg} opacity-60`}></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-purple-950/90 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-8">
+                  <div>
+                    <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
+                    <p className="text-purple-200">Innovative digital solution</p>
+                  </div>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center opacity-30">
+                  <div className="text-6xl">💻</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
+            Trusted by Teams Who Believe in What We Build
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { name: 'Sarah M.', company: 'TechCorp', quote: 'Working with Saylani has been transformative. Their attention to detail and innovative approach helped us achieve our goals beyond expectations.' },
+              { name: 'John D.', company: 'StartupX', quote: 'The team delivered exceptional results on time and within budget. Their expertise in modern web technologies is impressive.' },
+              { name: 'Mike R.', company: 'Enterprise Co', quote: 'From concept to deployment, the experience was seamless. They truly understand what it takes to build scalable solutions.' }
+            ].map((testimonial, index) => (
+              <div key={index} className="bg-purple-800/20 rounded-2xl p-8 backdrop-blur-sm border border-purple-700/30 hover:border-pink-500/30 transition">
+                <div className="text-4xl mb-4 text-pink-400">"</div>
+                <p className="text-purple-200 mb-6">
+                  {testimonial.quote}
+                </p>
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center text-xl font-bold">
+                    {testimonial.name.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="font-semibold">{testimonial.name}</div>
+                    <div className="text-sm text-purple-300">{testimonial.company}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-purple-900/30">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
+            Answering Every Question with Clarity,
+          </h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400">
+            Transparency and Lasting Trust
+          </h2>
+
+          <div className="space-y-4">
+            {[
+              { 
+                q: 'What industries do you work with?', 
+                a: 'We work with clients across various industries including technology, healthcare, finance, e-commerce, and education. Our versatile expertise allows us to bring tailored solutions to meet specific needs and challenges across different sectors.'
+              },
+              { 
+                q: 'How long does a typical project take to complete?', 
+                a: 'Project timelines vary based on complexity and scope. A simple website might take 4-6 weeks, while complex applications can take 3-6 months. We provide detailed timeline estimates during our initial consultation and keep you updated throughout the process.'
+              },
+              { 
+                q: 'Do you offer support after project launch?', 
+                a: 'Yes! We provide comprehensive post-launch support including bug fixes, updates, and maintenance. We offer different support packages to match your needs and ensure your digital solution continues to perform optimally.'
+              },
+              { 
+                q: 'What technologies do you specialize in?', 
+                a: 'We specialize in modern web technologies including React, Node.js, Python, and cloud platforms like AWS and Azure. We also have expertise in AI/ML solutions, mobile app development, and UI/UX design tools.'
+              },
+              { 
+                q: 'Can you work within our existing tech stack?', 
+                a: 'Absolutely! Our team is experienced in working with various technology stacks and can seamlessly integrate with your existing systems. We adapt to your infrastructure while suggesting improvements where beneficial.'
+              }
+            ].map((faq, index) => (
+              <details key={index} className="bg-purple-800/20 rounded-xl p-6 backdrop-blur-sm border border-purple-700/30 group hover:border-pink-500/30 transition">
+                <summary className="font-semibold cursor-pointer list-none flex justify-between items-center">
+                  <span className="pr-4">{faq.q}</span>
+                  <span className="text-pink-400 text-2xl group-open:rotate-45 transition flex-shrink-0">+</span>
+                </summary>
+                <p className="text-purple-200 mt-4 pt-4 border-t border-purple-700/30">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                Let's Build the Future Together
+              </h2>
+              <p className="text-purple-200 mb-8 text-lg">
+                Ready to transform your ideas into reality? Get in touch with us and let's discuss how we can help your business grow.
+              </p>
+              <div className="space-y-6">
+                <div className="bg-purple-800/20 rounded-2xl p-6 backdrop-blur-sm border border-purple-700/30 hover:border-pink-500/30 transition">
+                  <div className="flex items-center space-x-4 mb-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                      <Mail className="w-6 h-6" />
+                    </div>
+                    <span className="text-xl font-semibold">Reach Out to Us</span>
+                  </div>
+                  <a href="mailto:info@saylanitech.com" className="block bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-6 py-2 rounded-full text-sm font-semibold transition text-center">
+                    info@saylanitech.com
+                  </a>
+                </div>
+
+                <div className="bg-purple-800/20 rounded-2xl p-6 backdrop-blur-sm border border-purple-700/30 hover:border-pink-500/30 transition">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center">
+                      <Phone className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <div className="text-xl font-semibold">Availability 24/7</div>
+                      <div className="text-purple-300">+92 (300) 123-4567</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-purple-800/20 rounded-2xl p-8 backdrop-blur-sm border border-purple-700/30">
+              <h3 className="text-2xl font-bold mb-6">I am interested in</h3>
+              
+              <div className="flex flex-wrap gap-3 mb-6">
+                {interestOptions.map((interest) => (
+                  <button
+                    key={interest}
+                    onClick={() => handleInterestToggle(interest)}
+                    className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
+                      formData.interests.includes(interest)
+                        ? 'bg-gradient-to-r from-pink-500 to-purple-600'
+                        : 'bg-purple-700/50 hover:bg-purple-700'
+                    }`}
+                  >
+                    {interest}
+                  </button>
+                ))}
+              </div>
+
+              <div className="space-y-4">
+                <input
+                  type="text"
+                  placeholder="Full Name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  className="w-full bg-purple-900/50 border border-purple-700/50 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition text-white placeholder-purple-400"
+                />
+                <input
+                  type="email"
+                  placeholder="Email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  className="w-full bg-purple-900/50 border border-purple-700/50 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition text-white placeholder-purple-400"
+                />
+                <input
+                  type="tel"
+                  placeholder="Phone No."
+                  value={formData.phone}
+                  onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                  className="w-full bg-purple-900/50 border border-purple-700/50 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition text-white placeholder-purple-400"
+                />
+                <textarea
+                  placeholder="Project Details"
+                  value={formData.project}
+                  onChange={(e) => setFormData({...formData, project: e.target.value})}
+                  rows="4"
+                  className="w-full bg-purple-900/50 border border-purple-700/50 rounded-lg px-4 py-3 focus:outline-none focus:border-pink-500 transition text-white placeholder-purple-400"
+                ></textarea>
+                <button 
+                  onClick={() => alert(`Thank you ${formData.name || 'for your interest'}! We'll get back to you soon.`)}
+                  className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-6 py-3 rounded-full font-semibold transition transform hover:scale-105"
+                >
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 px-4 sm:px-6 lg:px-8 bg-purple-950/50 border-t border-purple-800/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-4 gap-8 mb-12">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-600 rounded-lg"></div>
+                <span className="text-xl font-bold">SAYLANI</span>
+              </div>
+              <p className="text-purple-300 text-sm">
+                Empowering businesses through innovative digital solutions and cutting-edge technology.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="font-bold mb-4">Quick Links</h4>
+              <div className="space-y-2 text-purple-300 text-sm">
+                <div><a href="#home" onClick={(e) => scrollToSection(e, 'home')} className="hover:text-pink-400 transition">Home</a></div>
+                <div><a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="hover:text-pink-400 transition">About</a></div>
+                <div><a href="#portfolio" onClick={(e) => scrollToSection(e, 'portfolio')} className="hover:text-pink-400 transition">Portfolio</a></div>
+                <div><a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="hover:text-pink-400 transition">Contact</a></div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold mb-4">Services</h4>
+              <div className="space-y-2 text-purple-300 text-sm">
+                <div>Design & UX</div>
+                <div>Web Development</div>
+                <div>App Development</div>
+                <div>AI Solutions</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold mb-4">Contact</h4>
+              <div className="space-y-3 text-purple-300 text-sm">
+                <div className="flex items-start space-x-2">
+                  <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
+                  <span>Karachi, Pakistan</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Mail className="w-4 h-4" />
+                  <span>info@saylanitech.com</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Phone className="w-4 h-4" />
+                  <span>+92 (300) 123-4567</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center text-purple-400 text-sm pt-8 border-t border-purple-800/30">
+            © 2026 Saylani Tech. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
